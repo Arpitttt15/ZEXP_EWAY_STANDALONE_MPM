@@ -357,12 +357,12 @@ CLASS ZCL_EXPOUNDTAX_EINVVOICE_ST IMPLEMENTATION.
       DATA : lv_state_cd(2) TYPE c.
 
       wa_data1-supplytype       = 'O'.
-      wa_data1-subsupplydesc    = 'GODOWN TRANSFER'.
+      wa_data1-subsupplydesc    = 'GODOWN TRANSFER Own Use'.
       wa_data1-doctype          = 'CHL'.
       wa_data1-docno            = w_irn1-billingdocument.
-     " IF w_irn1-referencesddocumentcategory = 'J'.
+      " IF w_irn1-referencesddocumentcategory = 'J'.
       "  wa_data1-docno            = w_irn1-referencesddocument.
-    "  ENDIF.
+      "  ENDIF.
 *      wa_data1-docdate          = w_irn1-BillingDocumentDate.
       CLEAR lv_date1.
       IF  w_irn1-billingdocumentdate IS NOT INITIAL.
@@ -373,7 +373,8 @@ CLASS ZCL_EXPOUNDTAX_EINVVOICE_ST IMPLEMENTATION.
       ELSE.
         CLEAR :  wa_data1-docdate.
       ENDIF.
-      wa_data1-subsupplytype    = '8'.
+*      wa_data1-subsupplytype    = '8'.             "----By AM for Bill To Ship To GSTN Base 28072026
+      wa_data1-subsupplytype    = '5'.
       wa_data1-fromgstin        = w_irn1-bupla_gstin.
       wa_data1-fromtrdname      = w_irn1-plantname.
       wa_data1-fromaddr1        =  |{ wa_address_1-streetprefixname1 } | .
